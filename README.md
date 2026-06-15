@@ -1,0 +1,2 @@
+# wechatapp_repository
+用于管理我自己创建的校园送小程序的代码文件
