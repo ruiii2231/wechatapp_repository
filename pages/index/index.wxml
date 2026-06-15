@@ -1,0 +1,100 @@
+<view class="container">
+  <view class="header">
+    <text class="location">广外南苑7栋 - 广东外语...</text>
+  </view>
+
+  <view class="search-bar">
+    <input 
+      class="search-input" 
+      placeholder="搜索商品..." 
+      value="{{searchKeyword}}"
+      bindinput="onSearchInput"
+    />
+    <text class="search-icon">🔍</text>
+  </view>
+
+  <view class="tabs">
+    <view 
+      wx:for="{{tabs}}" 
+      wx:key="key"
+      class="tab-item {{currentTab === item.key ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-key="{{item.key}}"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <view class="category-sidebar">
+    <scroll-view scroll-y class="category-scroll">
+      <view 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        class="category-item {{currentCategory === item.id ? 'active' : ''}}"
+        bindtap="selectCategory"
+        data-id="{{item.id}}"
+      >
+        {{item.name}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="product-area">
+    <scroll-view scroll-y class="product-scroll">
+      <view class="qr-section">
+        <view class="qr-code">
+          <view class="qr-placeholder">
+            <text class="qr-icon">📱</text>
+            <text class="qr-text">扫码获取</text>
+          </view>
+        </view>
+        <view class="qr-info">
+          <text class="qr-title">7栋主理人个人二维码</text>
+          <text class="qr-subtitle">添加获取更多详情</text>
+          <text class="qr-price">¥0.01</text>
+        </view>
+        <view class="add-btn" bindtap="addToCart">+</view>
+      </view>
+
+      <view class="section-title">{{currentCategoryName}}</view>
+      
+      <view 
+        wx:for="{{products}}" 
+        wx:key="id" 
+        class="product-item"
+      >
+        <image class="product-image" src="https://via.placeholder.com/150" mode="aspectFill" />
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-spec">{{item.spec}}</text>
+          <text class="product-stock">{{item.sold}} 售 余{{item.stock}}件</text>
+          <text class="product-price">¥{{item.price}}</text>
+        </view>
+        <view class="add-btn" bindtap="addToCart">+</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="custom-tabbar">
+    <view class="tab-item active">
+      <text class="tab-icon">🏠</text>
+      <text class="tab-text">首页</text>
+    </view>
+    <view class="tab-item" bindtap="goToMember">
+      <text class="tab-icon">⭐</text>
+      <text class="tab-text">会员</text>
+    </view>
+    <view class="tab-item" bindtap="goToCampus">
+      <text class="tab-icon">🏫</text>
+      <text class="tab-text">校园</text>
+    </view>
+    <view class="tab-item" bindtap="goToOrder">
+      <text class="tab-icon">📋</text>
+      <text class="tab-text">订单</text>
+    </view>
+    <view class="tab-item" bindtap="goToMine">
+      <text class="tab-icon">👤</text>
+      <text class="tab-text">我的</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,80 @@
+<view class="container">
+  <view class="search-bar">
+    <input 
+      class="search-input" 
+      placeholder="搜索帖子..." 
+      value="{{searchKeyword}}"
+      bindinput="onSearchInput"
+    />
+    <text class="search-icon">🔍</text>
+  </view>
+
+  <view class="filter-tabs">
+    <view 
+      wx:for="{{tabs}}" 
+      wx:key="key"
+      class="tab-item {{currentTab === item.key ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-key="{{item.key}}"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <view class="post-list">
+    <view 
+      wx:for="{{posts}}" 
+      wx:key="id" 
+      class="post-card"
+      bindtap="goToDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="card-header">
+        <view class="avatar">{{item.author.charAt(0)}}</view>
+        <view class="card-meta">
+          <text class="card-author">{{item.author}}</text>
+          <text class="card-time">{{item.time}}</text>
+        </view>
+      </view>
+      <text class="card-title">{{item.title}}</text>
+      <text class="card-content">{{item.content}}</text>
+      <view class="card-footer">
+        <view class="footer-item">
+          <text class="footer-icon">💬</text>
+          <text class="footer-text">{{item.comments}} 评论</text>
+        </view>
+        <view class="footer-item">
+          <text class="footer-icon">❤️</text>
+          <text class="footer-text">{{item.likes}} 点赞</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="fab-btn" bindtap="goToCreate">
+    <text class="fab-icon">+</text>
+  </view>
+
+  <view class="custom-tabbar">
+    <view class="tab-item" bindtap="goToHome">
+      <text class="tab-icon">🏠</text>
+      <text class="tab-text">首页</text>
+    </view>
+    <view class="tab-item" bindtap="goToMember">
+      <text class="tab-icon">⭐</text>
+      <text class="tab-text">会员</text>
+    </view>
+    <view class="tab-item" bindtap="goToCampus">
+      <text class="tab-icon">🏫</text>
+      <text class="tab-text">校园</text>
+    </view>
+    <view class="tab-item" bindtap="goToOrder">
+      <text class="tab-icon">📋</text>
+      <text class="tab-text">订单</text>
+    </view>
+    <view class="tab-item" bindtap="goToMine">
+      <text class="tab-icon">👤</text>
+      <text class="tab-text">我的</text>
+    </view>
+  </view>
+</view>

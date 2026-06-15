@@ -1,0 +1,7 @@
+<view class="container">
+  <view class="empty-page">
+    <text class="empty-icon">👑</text>
+    <text class="empty-title">会员中心</text>
+    <text class="empty-desc">会员功能即将开放</text>
+  </view>
+</view>

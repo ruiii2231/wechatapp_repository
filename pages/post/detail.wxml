@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="post-detail" wx:if="{{post}}">
+    <view class="detail-header">
+      <view class="avatar">{{post.author.charAt(0)}}</view>
+      <view class="header-info">
+        <text class="author-name">{{post.author}}</text>
+        <text class="post-time">{{post.time}}</text>
+      </view>
+    </view>
+
+    <text class="detail-title">{{post.title}}</text>
+    <text class="detail-content">{{post.content}}</text>
+
+    <view class="detail-footer">
+      <view class="footer-action" bindtap="toggleLike">
+        <text class="action-icon">{{isLiked ? '❤️' : '🤍'}}</text>
+        <text class="action-text">{{post.likes}} 点赞</text>
+      </view>
+      <view class="footer-action">
+        <text class="action-icon">💬</text>
+        <text class="action-text">{{post.comments}} 评论</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="comment-section">
+    <text class="section-title">评论 ({{comments.length}})</text>
+    <view class="comment-list">
+      <view wx:for="{{comments}}" wx:key="id" class="comment-item">
+        <view class="comment-avatar">{{item.author.charAt(0)}}</view>
+        <view class="comment-body">
+          <view class="comment-header">
+            <text class="comment-author">{{item.author}}</text>
+            <text class="comment-time">{{item.time}}</text>
+          </view>
+          <text class="comment-content">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="comment-input-area">
+    <input 
+      class="comment-input" 
+      placeholder="写下你的评论..." 
+      value="{{commentText}}"
+      bindinput="onCommentInput"
+    />
+    <view class="send-btn" bindtap="submitComment">
+      <text>发送</text>
+    </view>
+  </view>
+</view>

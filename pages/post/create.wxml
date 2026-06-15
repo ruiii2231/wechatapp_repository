@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="form-item">
+    <text class="form-label">标题</text>
+    <input 
+      class="form-input" 
+      placeholder="请输入帖子标题" 
+      value="{{title}}"
+      bindinput="onTitleInput"
+    />
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">内容</text>
+    <textarea 
+      class="form-textarea" 
+      placeholder="请输入帖子内容..." 
+      value="{{content}}"
+      bindinput="onContentInput"
+      auto-height
+      maxlength="2000"
+    />
+    <text class="word-count">{{content.length}}/2000</text>
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">作者</text>
+    <input 
+      class="form-input" 
+      placeholder="请输入您的昵称" 
+      value="{{author}}"
+      bindinput="onAuthorInput"
+    />
+  </view>
+
+  <view class="submit-btn" bindtap="submitPost">
+    <text>发布帖子</text>
+  </view>
+</view>

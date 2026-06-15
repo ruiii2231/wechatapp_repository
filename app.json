@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/post/list",
+    "pages/post/detail",
+    "pages/post/create",
+    "pages/member/index",
+    "pages/campus/index",
+    "pages/order/index",
+    "pages/mine/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4CAF50",
+    "navigationBarTitleText": "校园送",
+    "navigationBarTextStyle": "white"
+  }
+}
